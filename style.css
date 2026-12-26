@@ -1,0 +1,36 @@
+@font-face { font-family: Bevan; src: url(fonts/bevan.woff2); font-display: swap; }
+@font-face { font-family: Franklin; src: url(fonts/franklin-400.woff2); font-display: swap; }
+@font-face { font-family: Franklin; src: url(fonts/franklin-700.woff2); font-weight: 700; font-display: swap; }
+
+:root { --page: #e8cdb4; --stage: #f4e4d3; --ink: #1f1712; --accent: #9e2317; --on-accent: #fff6ec; --pick: #f4e4d3;
+  --head: Bevan, serif; --head-weight: 400; --body: Franklin, sans-serif; --rule: 2px solid #1f1712; }
+
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--ink); font: 16px/1.45 var(--body); }
+main { max-width: 480px; margin: 0 auto; padding: 0 16px 40px; }
+h1, h2 { font-family: var(--head); font-weight: var(--head-weight); line-height: 1.1; }
+header { padding: 22px 0 14px; }
+h1 { font-size: 30px; margin-bottom: 8px; }
+.stage { margin: 0 -16px; background: var(--stage); border-block: var(--rule); }
+model-viewer { display: block; width: 100%; height: 40vh; min-height: 280px; --poster-color: transparent; }
+.table-btn { position: absolute; left: 16px; right: 16px; bottom: 12px; min-height: 52px; border: 0; border-radius: 6px;
+  background: var(--accent); color: var(--on-accent); font: 700 17px var(--body); cursor: pointer; }
+.no-ar { text-align: center; padding: 0 16px 8px; font-size: 14px; }
+.now { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 16px 12px; }
+h2 { font-size: 19px; }
+.now p { font-size: 14px; white-space: nowrap; }
+ul { list-style: none; padding: 0; }
+#menu { margin-top: 8px; }
+#menu li + li { border-top: var(--rule); }
+#menu button { display: grid; grid-template-columns: 72px 1fr auto; gap: 12px; align-items: center; width: 100%;
+  padding: 12px 6px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+#menu button[aria-pressed="true"] { background: var(--pick); }
+#menu img { object-fit: contain; }
+.text { display: grid; gap: 2px; }
+.name { font-family: var(--head); font-weight: var(--head-weight); font-size: 17px; line-height: 1.2; }
+.note { font-size: 14px; }
+.price { font-weight: 700; font-variant-numeric: tabular-nums; }
+footer { margin-top: 24px; font-size: 13px; display: grid; gap: 10px; }
+footer ul { margin: 8px 0; }
+a { color: inherit; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

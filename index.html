@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample menu in 3D</title>
+<link rel="stylesheet" href="style.css">
+<script>self.ModelViewerElement = { dracoDecoderLocation: "draco/" };</script>
+<script type="module" src="model-viewer.min.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>The Sample Table</h1>
+    <p>Tap a dish, turn it with your finger, then set it on your table at its real size.</p>
+  </header>
+
+  <section class="stage" aria-label="3D view of the chosen dish">
+    <model-viewer id="viewer" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"
+      camera-controls touch-action="pan-y" camera-orbit="20deg 62deg 118%" shadow-intensity="1" shadow-softness="0.8"
+      environment-image="neutral" exposure="0.9" interaction-prompt="none">
+      <button slot="ar-button" class="table-btn">See it on your table</button>
+    </model-viewer>
+    <p class="no-ar" id="no-ar" hidden>Open this page on a phone to set the dish on your table.</p>
+    <div class="now"><h2 id="now-name"></h2><p id="now-size"></p></div>
+  </section>
+
+  <ul id="menu"></ul>
+
+  <footer>
+    <p>This is a sample. Prices are made up, and the food shown is stand-in 3D models, not a real kitchen's plates.</p>
+    <details><summary>3D model credits</summary><ul id="credits"></ul>
+      <p>Licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Resized and compressed for phones.</p></details>
+  </footer>
+</main>
+<script src="dishes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
